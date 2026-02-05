@@ -1,8 +1,7 @@
 import axios from 'axios';
 
 const axiosInstance = axios.create({
-  // 👇 כאן תדביקי את הכתובת של השרת שלך
- baseURL: "http://localhost:5119" 
+  baseURL: process.env.REACT_APP_API_URL || "http://localhost:5119"
 });
 
 axiosInstance.interceptors.response.use(
